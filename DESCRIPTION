@@ -16,3 +16,5 @@ Imports:
     mlr3,
     mlr3batchmark,
     batchtools
+Suggests:
+    mlr3proba
