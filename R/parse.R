@@ -88,3 +88,8 @@ parse_learners = function(config_file) {
     source(config_file)
     return(learners)
 }
+
+parse_measures = function(config_file) {
+    source(config_file)
+    return(measures)
+}
