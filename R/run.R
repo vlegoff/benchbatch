@@ -130,6 +130,7 @@ run_pegasus = function(reg, jobs, resources) {
     system("module load pegasus")
     system(paste0("ccc_msub ", pegasus_dir, "/launcher.sh"))
 
+    batchtools::saveRegistry(reg=reg)
     invisible(reg)
 
 }
