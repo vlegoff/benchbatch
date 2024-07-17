@@ -1,6 +1,6 @@
 populate = function(registry, tasks, learners, cv, store_models=FALSE) {
     
-    registry_dir = file.path(getwd(), reg_name)
+    registry_dir = file.path(getwd(), registry)
     
     # Loading batchtools registry
     if (dir.exists(registry_dir)) { # registry must not exist
