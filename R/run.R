@@ -15,6 +15,7 @@ run = function(registry, cluster="interactive", resources=NULL,
                resubmit_not_finished=FALSE, resubmit_errors=FALSE,
                wait_for_jobs=FALSE) {
 
+    options(batchtools.progress=FALSE)
     to_launch = get_jobs_to_launch(registry, resubmit_not_finished,
         resubmit_errors)
 

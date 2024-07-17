@@ -2,6 +2,7 @@
 collect_results = function(registry, measures, chunk.size=100, rds=NULL,
     verbose=FALSE) {
 
+    options(batchtools.progress=FALSE)
     done = batchtools::findDone(reg=registry)$job.id
     done = split(done, ceiling(seq_along(done)/args$chunk_size))
     bmrdt = vector("list", length(done))
