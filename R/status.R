@@ -1,3 +1,4 @@
+#' @export
 benchmark_status = function(registry, error_messages=TRUE) {
     done = batchtools::findDone(reg=registry)
     not_sub = batchtools::findNotSubmitted(reg=registry)

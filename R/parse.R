@@ -1,3 +1,4 @@
+#' @export
 parse_data = function(config_file, ncpus=1) {
     source(config_file)
 
@@ -84,11 +85,13 @@ parse_data = function(config_file, ncpus=1) {
     return(list(tasks=tasks, cv=list(cv=cv, paired=paired_cv)))
 }
 
+#' @export
 parse_learners = function(config_file) {
     source(config_file)
     return(learners)
 }
 
+#' @export
 parse_measures = function(config_file) {
     source(config_file)
     return(measures)

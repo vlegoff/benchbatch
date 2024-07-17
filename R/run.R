@@ -10,6 +10,7 @@ get_jobs_to_launch = function(reg, resubmit_not_finished, resubmit_errors) {
     return(ids)
 }
 
+#' @export
 run = function(registry, cluster="interactive", resources=NULL,
                resubmit_not_finished=FALSE, resubmit_errors=FALSE,
                wait_for_jobs=FALSE) {

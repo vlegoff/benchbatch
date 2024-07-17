@@ -1,3 +1,4 @@
+#' @export
 collect_results = function(registry, measures, chunk.size=100, rds=NULL,
     verbose=FALSE) {
 
