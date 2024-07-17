@@ -6,7 +6,7 @@ parse_data = function(config_file, ncpus=1) {
         if (!all(c("target", "path") %in% names(datasets[[d]]))) {
             stop(paste0("dataset ", d, " lacks either target or path"))
         }
-        datasets[[d]]$x = fread(datasets[[d]]$path)
+        datasets[[d]]$x = data.table::fread(datasets[[d]]$path)
         if (!all(datasets[[d]]$target %in% colnames(datasets[[d]]$x))) {
             stop(paste0("targets ",
                     paste(datasets[[d]]$target, collapse=" "), 
@@ -15,21 +15,24 @@ parse_data = function(config_file, ncpus=1) {
     }
 
     task_functions = list(
-        survival=as_task_surv,
-        regression=as_task_regr,
-        classification=as_task_classif
+        regression=mlr3::as_task_regr,
+        classification=mlr3::as_task_classif
     )
+    if (require(mlr3proba))
+        task_functions[["survival"]] = mlr3proba::as_task_surv
 
     if (task_type %in% names(task_functions)) {
         create_task = task_functions[[task_type]]
     } else if (task_type %in% c("density", "clustering")) {
         stop(paste0("task type ", task_type, " not yet implemented"))
+    } else if (task_type == "survival") {
+        stop("mlr3poba needs to be installed")
     } else {
         stop(paste0("task type ", task_type, " not recognized"))
     }
 
     # Defining the tasks
-    tasks <- mclapply(names(datasets),
+    tasks <- parallel::mclapply(names(datasets),
         function(d) {
             parms = if (task_type == "survival") {
                 list(
@@ -54,7 +57,7 @@ parse_data = function(config_file, ncpus=1) {
             }
             tsk
         },
-        mc.cores=ncpus) # args does not exists, to change
+        mc.cores=ncpus)
     names(tasks) <- names(datasets)
 
     # Parsing for CV definition
