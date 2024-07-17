@@ -1,7 +1,7 @@
 collect_results = function(registry, measures, chunk.size=100, rds=NULL,
     verbose=FALSE) {
 
-    done = batchtools::findDone()$job.id
+    done = batchtools::findDone(reg=registry)$job.id
     done = split(done, ceiling(seq_along(done)/args$chunk_size))
     bmrdt = vector("list", length(done))
     for (i in seq_along(done)) {
@@ -22,9 +22,9 @@ collect_results = function(registry, measures, chunk.size=100, rds=NULL,
     }
     bmrdt = data.table::rbindlist(bmrdt)
 
-    if(nrow(batchtools::findErrors()) > 0) {
+    if(nrow(batchtools::findErrors(reg=registry)) > 0) {
         err = batchtools::unwrap(batchtools::getJobTable(
-            batchtools::findErrors()))[,
+            batchtools::findErrors(reg=registry)))[,
                 .(job.name, repl, task_id, learner_id, resampling_id, error)
             ]
         colnames(err)[colnames(err) == "job.name"] = "uhash"
