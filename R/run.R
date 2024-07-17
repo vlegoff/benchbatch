@@ -134,7 +134,7 @@ run_pegasus = function(reg, jobs, resources) {
 
 }
 
-run_clfunc(regs, jobs, resources, clfunc, wait=FALSE) {
+run_clfunc = function(regs, jobs, resources, clfunc, wait=FALSE) {
     reg$cluster.functions = clfunc
     batchtools::submitJobs(ids=jobs, resources=resources, reg=reg)
     if (wait) batchtools::waitForJobs()
