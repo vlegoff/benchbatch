@@ -1,6 +1,6 @@
 Package: benchbatch
 Title: A Wrapper around mlr3 and batchtools to conduct Large-Scale Benchmarking
-Version: 0.0.0.9000
+Version: 1.0.0
 Authors@R: 
     person("Vincent", "Le Goff", , "vincent.legoff@cnrgh.fr", role = c("aut", "cre"),
            comment = c(ORCID = "YOUR-ORCID-ID"))
