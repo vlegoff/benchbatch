@@ -1,3 +1,4 @@
+#' @export
 populate = function(registry, tasks, learners, cv, store_models=FALSE) {
     
     registry_dir = file.path(getwd(), registry)

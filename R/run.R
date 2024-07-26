@@ -16,7 +16,7 @@ run = function(registry, cluster="interactive", resources=NULL,
                wait_for_jobs=FALSE) {
 
     options(batchtools.progress=FALSE)
-    to_launch = get_jobs_to_launch(registry, resubmit_not_finished,
+    jobs = get_jobs_to_launch(registry, resubmit_not_finished,
         resubmit_errors)
 
     funcs = list(
@@ -52,14 +52,14 @@ run_multicore = function(reg, jobs, resources) {
 }
 
 run_slurm = function(reg, jobs, resources) {
-    defaults = list(template="inst/slurm-simple.tmpl",
+    defaults = list(
+        template=system.file("slurm-simple.tmpl", package="benchbatch"),
         array.jobs=FALSE,
         nodename="localhost",
         scheduler.latency=1,
         fs.latency=65)
     for (n in names(defaults)) if (!n %in% names(resources)) 
         resources[[n]] = defaults[[n]]
-    print(resources)
 
     reg$cluster.functions = batchtools::makeClusterFunctionsSlurm(
         template=resources$template,
@@ -123,7 +123,7 @@ run_pegasus = function(reg, jobs, resources) {
         registry=basename(reg$file.dir),
         dag=base::normalizePath(paste0(reg$file.dir, "/pegasus/tasks.dag"))
     )
-    brew::brew(file="hpc_templates/pegasus.tmpl",
+    brew::brew(file=system.file("pegasus.tmpl", package="benchbatch"),
         output=paste0(pegasus_dir, "/launcher.sh"),
         envir=brew_env)
 

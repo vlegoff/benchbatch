@@ -96,3 +96,9 @@ parse_measures = function(config_file) {
     source(config_file)
     return(measures)
 }
+
+#' @export
+parse_resources = function(config_file) {
+    source(config_file)
+    return(resources)
+}

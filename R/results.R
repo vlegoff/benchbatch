@@ -4,11 +4,11 @@ collect_results = function(registry, measures, chunk.size=100, rds=NULL,
 
     options(batchtools.progress=FALSE)
     done = batchtools::findDone(reg=registry)$job.id
-    done = split(done, ceiling(seq_along(done)/args$chunk_size))
+    done = split(done, ceiling(seq_along(done)/chunk.size))
     bmrdt = vector("list", length(done))
     for (i in seq_along(done)) {
         if (verbose)
-            print(sprintf("%d/%d chunks", i, length(done)))
+            message(sprintf("%d/%d chunks", i, length(done)))
 
         bmr <- mlr3batchmark::reduceResultsBatchmark(done[[i]],
             store_backends=TRUE)
