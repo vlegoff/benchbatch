@@ -14,6 +14,7 @@ collect_results = function(registry, measures, chunk.size=100, rds=NULL,
             store_backends=TRUE)
 
         if (!is.null(rds)) {
+            # not finished, add path to rds as param
             saveRDS(bmr, sprintf("%/s/%s_results_%06d.rds", rds,
                 basename(registry$file.dir), i))
         }
@@ -24,6 +25,7 @@ collect_results = function(registry, measures, chunk.size=100, rds=NULL,
     }
     bmrdt = data.table::rbindlist(bmrdt)
 
+    # Adding failed jobs to table
     if(nrow(batchtools::findErrors(reg=registry)) > 0) {
         err = batchtools::unwrap(batchtools::getJobTable(
             batchtools::findErrors(reg=registry)))[,

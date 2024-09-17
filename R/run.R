@@ -123,7 +123,7 @@ run_pegasus = function(reg, jobs, resources) {
         registry=basename(reg$file.dir),
         dag=base::normalizePath(paste0(reg$file.dir, "/pegasus/tasks.dag"))
     )
-    brew::brew(file=system.file("pegasus.tmpl", package="benchbatch"),
+    brew::brew(file=system.file("pegasus-simple.tmpl", package="benchbatch"),
         output=paste0(pegasus_dir, "/launcher.sh"),
         envir=brew_env)
 

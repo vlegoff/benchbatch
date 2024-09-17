@@ -46,7 +46,7 @@ benchmark_status = function(registry, error_messages=TRUE) {
         message("Errors")
         print(summ)
         message(paste0("total: ", tot))
-        if (args$message) {
+        if (error_messages) {
             message("Error messages:")
             print(unique(getErrorMessages()$message))
         }
