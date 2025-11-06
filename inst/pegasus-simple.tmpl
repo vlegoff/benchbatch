@@ -1,9 +1,8 @@
 #!/bin/bash
-#MSUB -r <%= job$registry %>
 #MSUB -T <%= resources$walltime %>
 #MSUB -n <%= resources$ntasks %>
+#MSUB -r <%= job$registry %>
 #MSUB -c 1
-#MSUB -E --exclude=inti[000-019,037-042]
 #MSUB -E --mem-per-cpu=<%= resources$mem %> 
 <%= if (!is.null(resources$log)){ 
     paste0("#MSUB -o ", base::normalizePath(resources$log), "/job.%I.out")
@@ -12,6 +11,7 @@
     paste0("#MSUB -e ", base::normalizePath(resources$log), "/job.%I.err")
 } %>
 <%= if (!is.null(resources$partition)) paste0("#MSUB -q ", resources$partition) %>
+<%= if (!is.null(resources$qos)) paste0("#MSUB -E--qos=", resources$partition) %>
 
 module load pegasus
 
