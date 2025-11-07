@@ -88,6 +88,13 @@ run_slurm = function(reg, jobs, resources) {
 
 run_pegasus = function(reg, jobs, resources) {
 
+    defaults = list(
+        template=system.file("pegasus-simple.tmpl", package="benchbatch"),
+        walltime=7200,
+        ntasks=1)
+    for (n in names(defaults)) if (!n %in% names(resources)) 
+        resources[[n]] = defaults[[n]]
+
     pegasus_dir = paste0(reg$file.dir, "/pegasus")
     if (dir.exists(pegasus_dir)) {
         unlink(pegasus_dir, recursive=TRUE)
@@ -123,7 +130,7 @@ run_pegasus = function(reg, jobs, resources) {
         registry=basename(reg$file.dir),
         dag=base::normalizePath(paste0(reg$file.dir, "/pegasus/tasks.dag"))
     )
-    brew::brew(file=system.file("pegasus-simple.tmpl", package="benchbatch"),
+    brew::brew(file=resources$template,
         output=paste0(pegasus_dir, "/launcher.sh"),
         envir=brew_env)
 
