@@ -91,6 +91,7 @@ run_pegasus = function(reg, jobs, resources) {
     defaults = list(
         template=system.file("pegasus-simple.tmpl", package="benchbatch"),
         walltime=7200,
+        CpW=1,
         ntasks=1)
     for (n in names(defaults)) if (!n %in% names(resources)) 
         resources[[n]] = defaults[[n]]
@@ -113,7 +114,7 @@ run_pegasus = function(reg, jobs, resources) {
         if(is.na(jobs[i, job.hash]))
             jobs[i, job.hash := collection$job.hash[1]]
         saveRDS(collection, collection_file)
-        dag[i] = paste0("TASK ", collection$job.hash[1], " -c 1",
+        dag[i] = paste0("TASK ", collection$job.hash[1], " -c ", resources$CpW,
             " bash -Eeo pipefail -c ",
             "\"Rscript -e \\\'batchtools::doJobCollection(\\\"", 
             collection_file, "\\\")\\\'\"")
